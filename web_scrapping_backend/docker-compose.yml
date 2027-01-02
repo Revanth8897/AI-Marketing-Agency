@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    container_name: multi_agent_scraper
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_NAME=gemma4:e2b
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    restart: unless-stopped

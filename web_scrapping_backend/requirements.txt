@@ -1,0 +1,12 @@
+langgraph
+langchain-core
+langchain-ollama
+fastapi
+uvicorn
+httpx
+beautifulsoup4
+lxml
+python-dotenv
+pydantic-settings
+ddgs
+pytest
