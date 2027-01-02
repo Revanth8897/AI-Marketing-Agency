@@ -1,0 +1,24 @@
+# Virtual environments & dependencies
+venv/
+.venv/
+node_modules/
+dist/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets & local env
+.env
+*.db
+
+# Generated outputs & media
+outputs/
+*.mp4
+*.wav
+*.png
+!assets/**
+
+# OS files
+.DS_Store
