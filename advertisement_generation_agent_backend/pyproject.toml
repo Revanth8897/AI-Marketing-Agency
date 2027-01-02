@@ -1,0 +1,37 @@
+[project]
+name = "advertisement-generation-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "accelerate>=1.16.0",
+    "diffusers>=0.44.0",
+    "edge-tts>=7.4.3",
+    "fastapi>=0.170.9",
+    "httpx>=0.29.0",
+    "huggingface-hub>=2.9.0",
+    "langchain>=1.7.1",
+    "langchain-ollama>=1.2.0",
+    "langgraph>=1.3.6",
+    "moviepy>=2.2.1",
+    "pillow>=11.3.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "python-dotenv>=1.2.5",
+    "torch>=2.16.0",
+    "transformers>=5.27.1",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+advertisement-generation-agent = "advertisement_generation_agent:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

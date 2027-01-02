@@ -1,0 +1,49 @@
+services:
+  # 1. React + Vite Frontend (Port 5173)
+  frontend:
+    build: ./AI-Marketing-Agency-main/competitor-content-intelligence/frontend
+    container_name: ai_marketing_frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - web_scraper
+      - competitor_intelligence
+      - ad_generator
+    restart: unless-stopped
+
+  # 2. Web Scraping Agent Backend (Port 8000)
+  web_scraper:
+    build: ./web_scrapping_backend
+    container_name: web_scraper_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_NAME=gemma4:e2b
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    restart: unless-stopped
+
+  # 3. Competitor Social Discovery & Collection Backend (Port 8002)
+  competitor_intelligence:
+    build: ./AI-Marketing-Agency-main/competitor-content-intelligence/backend
+    container_name: competitor_intelligence_backend
+    ports:
+      - "8002:8002"
+    restart: unless-stopped
+
+  # 4. Advertisement Generation & Video Backend (Port 8001)
+  ad_generator:
+    build: ./advertisement_generation_agent_backend
+    container_name: advertisement_generation_backend
+    ports:
+      - "8001:8001"
+    environment:
+      - MODEL_NAME=gemma4:e2b
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - SCRAPER_API_URL=http://web_scraper:8000
+      - COMPETITOR_API_URL=http://competitor_intelligence:8002
+    volumes:
+      - ./advertisement_generation_agent_backend/outputs:/app/outputs
+    depends_on:
+      - web_scraper
+      - competitor_intelligence
+    restart: unless-stopped
