@@ -1,0 +1,32 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Frontend
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Logs and editors
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated files
+*.db
+*.sqlite
+*.sqlite3
+requirements.generated.txt
